@@ -1,0 +1,132 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-soft: var(--navy-soft);
+  --color-orange: var(--orange);
+  --color-orange-soft: var(--orange-soft);
+  --color-eco: var(--eco);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --radius: 1rem;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.05 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.05 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.05 260);
+
+  /* Brand */
+  --navy: oklch(0.22 0.07 260);          /* #081B36 family */
+  --navy-deep: oklch(0.16 0.06 260);
+  --navy-soft: oklch(0.32 0.07 260);
+  --orange: oklch(0.7 0.19 45);          /* #FF6B1A */
+  --orange-soft: oklch(0.78 0.15 50);
+  --eco: oklch(0.68 0.16 160);
+
+  --primary: var(--navy);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.01 250);
+  --secondary-foreground: var(--navy);
+  --muted: oklch(0.96 0.01 250);
+  --muted-foreground: oklch(0.5 0.03 260);
+  --accent: var(--orange);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.01 255);
+  --input: oklch(0.93 0.01 255);
+  --ring: var(--orange);
+
+  --gradient-hero: linear-gradient(135deg, oklch(0.16 0.06 260) 0%, oklch(0.22 0.08 265) 50%, oklch(0.28 0.09 270) 100%);
+  --gradient-orange: linear-gradient(135deg, oklch(0.7 0.19 45), oklch(0.78 0.15 50));
+  --gradient-navy: linear-gradient(180deg, oklch(0.22 0.07 260), oklch(0.16 0.06 260));
+  --shadow-premium: 0 20px 60px -20px color-mix(in oklab, var(--navy) 35%, transparent);
+  --shadow-orange: 0 18px 50px -18px color-mix(in oklab, var(--orange) 55%, transparent);
+  --shadow-card: 0 8px 30px -10px oklch(0.18 0.05 260 / 0.12);
+}
+
+.dark {
+  --background: var(--navy-deep);
+  --foreground: oklch(0.98 0 0);
+  --card: var(--navy);
+  --card-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 0.1);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@utility bg-hero-gradient { background-image: var(--gradient-hero); }
+@utility bg-orange-gradient { background-image: var(--gradient-orange); }
+@utility bg-navy-gradient { background-image: var(--gradient-navy); }
+@utility shadow-premium { box-shadow: var(--shadow-premium); }
+@utility shadow-orange-glow { box-shadow: var(--shadow-orange); }
+@utility shadow-card { box-shadow: var(--shadow-card); }
+@utility glass {
+  background: color-mix(in oklab, white 8%, transparent);
+  backdrop-filter: blur(20px);
+  border: 1px solid color-mix(in oklab, white 12%, transparent);
+}
+@utility glass-light {
+  background: color-mix(in oklab, white 70%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in oklab, var(--navy) 8%, transparent);
+}
+@utility text-gradient-orange {
+  background: var(--gradient-orange);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@utility animate-float { animation: float-y 6s ease-in-out infinite; }
